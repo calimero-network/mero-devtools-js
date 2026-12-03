@@ -1,9 +1,9 @@
 ---
 title: Mero DevTools
-description: JavaScript/TypeScript developer tools for Calimero — generate a fully-typed client from a WASM-ABI manifest, and scaffold a new app from the KV Store reference app.
+description: Legacy JavaScript/TypeScript developer tools for pre-1.0 Calimero — generate a fully-typed client from a WASM-ABI manifest, and scaffold a new app from the KV Store reference app.
 template: splash
 hero:
-  tagline: Two command-line tools for building Calimero apps in TypeScript. abi-codegen turns a WASM-ABI v1 manifest into a fully-typed client class; create-mero-app scaffolds a new project from the KV Store reference app. No hand-written RPC glue.
+  tagline: Two command-line tools for building pre-1.0 Calimero apps in TypeScript. abi-codegen turns a WASM-ABI v1 manifest into a fully-typed client class; create-mero-app scaffolds a new project from the KV Store reference app. No hand-written RPC glue.
   actions:
     - text: Read the Overview
       link: /understand/overview/
@@ -15,7 +15,23 @@ hero:
       variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+
+<Aside type="caution" title="Legacy tooling">
+Mero DevTools targets the pre-1.0 release of Calimero Core (the `MeroJs`
+runtime and context-based RPC) and is no longer maintained. On the current
+platform, Calimero Core's command line covers both tools:
+
+- `meroctl app codegen` generates typed TypeScript, Python, Swift and Kotlin
+  clients from an app's ABI
+  ([Typed clients](https://calimero-network.github.io/core/build/guides/typed-clients/)),
+- `meroctl app new` scaffolds a project from the kv-store reference app
+  ([meroctl reference](https://calimero-network.github.io/core/operate/meroctl/)).
+
+The TypeScript client is [`@calimero-network/mero-js`](https://calimero-network.github.io/core/clients/mero-js/),
+which lives in [calimero-network/core](https://github.com/calimero-network/core/tree/master/sdks)
+under `sdks/`.
+</Aside>
 
 {/* Audience-routed landing — pick your track. */}
 
@@ -38,6 +54,10 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
   </Card>
 </CardGrid>
 
-The generated client targets [`@calimero-network/mero-react`](https://github.com/calimero-network)
-(the `MeroJs` runtime). For the protocol these apps run on, see the
+The generated client targets the `MeroJs` runtime of the pre-1.0
+`@calimero-network/mero-react`. Calimero today is a confidential computing
+platform: apps run as sandboxed WebAssembly on `merod` nodes inside attested
+Intel TDX hardware, each app's state is replicated by Raft across nodes, keys
+stay with the customer, and the operator (Calimero included) cannot read the
+data. See the [Calimero docs](https://docs.calimero.network) and the
 [Calimero Core docs](https://calimero-network.github.io/core/).

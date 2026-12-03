@@ -3,10 +3,27 @@ title: Overview
 description: What Mero DevTools is — a monorepo of JavaScript/TypeScript tooling for Calimero apps, with two CLIs (abi-codegen and create-mero-app) and a reference example.
 ---
 
-import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { Aside, Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<Aside type="caution" title="Legacy tooling">
+Mero DevTools targets the pre-1.0 release of Calimero Core (the `MeroJs`
+runtime and context-based RPC) and is no longer maintained. On the current
+platform, Calimero Core's command line covers both tools:
+
+- `meroctl app codegen` generates typed TypeScript, Python, Swift and Kotlin
+  clients from an app's ABI
+  ([Typed clients](https://calimero-network.github.io/core/build/guides/typed-clients/)),
+- `meroctl app new` scaffolds a project from the kv-store reference app
+  ([meroctl reference](https://calimero-network.github.io/core/operate/meroctl/)).
+
+The TypeScript client is [`@calimero-network/mero-js`](https://calimero-network.github.io/core/clients/mero-js/),
+which lives in [calimero-network/core](https://github.com/calimero-network/core/tree/master/sdks)
+under `sdks/`.
+</Aside>
 
 **Mero DevTools** (`mero-devtools-js`) is a monorepo of JavaScript/TypeScript
-tooling for building [Calimero](https://calimero-network.github.io/core/) apps.
+tooling for building apps on the pre-1.0 release of
+[Calimero](https://calimero-network.github.io/core/).
 It exists to remove the hand-written glue between a compiled WASM contract and
 the TypeScript frontend that calls it: given the contract's ABI, it generates a
 fully-typed client so every method call is checked by the compiler.

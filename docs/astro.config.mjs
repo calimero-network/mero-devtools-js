@@ -13,7 +13,7 @@ export default defineConfig({
     starlight({
       title: 'Mero DevTools',
       description:
-        'JavaScript/TypeScript developer tools for Calimero — a WASM-ABI v1 parser and TypeScript client generator (abi-codegen) plus the create-mero-app project scaffolder.',
+        'Legacy JavaScript/TypeScript developer tools for pre-1.0 Calimero — a WASM-ABI v1 parser and TypeScript client generator (abi-codegen) plus the create-mero-app project scaffolder.',
       logo: {
         light: './src/assets/logo-light.svg',
         dark: './src/assets/logo-dark.svg',
